@@ -1056,5 +1056,39 @@
   });
 })();
 </script>
+
+<div id="passcode-gate" style="position:fixed;inset:0;z-index:9999;background:#f7f1e5;color:#201a17;display:flex;align-items:center;justify-content:center;padding:24px;font-family:'Noto Sans SC',sans-serif">
+  <div style="max-width:360px;width:100%;text-align:center">
+    <div style="font-family:'Noto Serif SC',serif;font-size:30px;font-weight:700;line-height:1.3">恋爱心理<br>年龄差测试</div>
+    <p style="margin:18px 0 8px;color:#6b5d52">输入购买后收到的口令开始测试</p>
+    <input id="passcode-input" type="text" autocomplete="off" autocapitalize="none" placeholder="口令" style="width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #201a17;border-radius:999px;background:#fffdf8;font-size:17px;text-align:center;outline:none">
+    <button id="passcode-btn" style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:999px;background:#c0392b;color:#fff;font-size:17px;font-weight:700;cursor:pointer">开始测试</button>
+    <p id="passcode-err" style="min-height:22px;margin:10px 0 0;color:#c0392b;font-size:14px"></p>
+    <p style="margin:4px 0 0;color:#9a8a7d;font-size:12px">奶奶娃帮测 · 年上年下年迈型</p>
+  </div>
+</div>
+<script>
+(function(){
+  var CODE="nainaiwa";
+  var gate=document.getElementById("passcode-gate");
+  var input=document.getElementById("passcode-input");
+  var err=document.getElementById("passcode-err");
+  try{ if(sessionStorage.getItem("love-age-gap-ok")==="1"){ gate.remove(); return; } }catch(e){}
+  document.documentElement.style.overflow="hidden";
+  function unlock(){
+    if(input.value.trim().toLowerCase()===CODE){
+      try{ sessionStorage.setItem("love-age-gap-ok","1"); }catch(e){}
+      document.documentElement.style.overflow="";
+      gate.remove();
+    }else{
+      err.textContent="口令不对，再检查一下发货消息哦";
+      input.select();
+    }
+  }
+  document.getElementById("passcode-btn").addEventListener("click",unlock);
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") unlock(); });
+  setTimeout(function(){ input.focus(); },100);
+})();
+</script>
 </body>
 </html>
